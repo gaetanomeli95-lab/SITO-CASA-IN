@@ -36,7 +36,6 @@ body {
   color: #fff;
 }
 
-/* ---------- Canvas & Grain ---------- */
 #dimension-canvas {
   position: fixed;
   inset: 0;
@@ -55,7 +54,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- Custom Cursor ---------- */
 .cursor-dot,
 .cursor-ring {
   position: fixed;
@@ -88,7 +86,6 @@ body:has(a:hover, button:hover) .cursor-ring,
   border-color: var(--accent);
 }
 
-/* ---------- Intro ---------- */
 .intro {
   position: fixed;
   inset: 0;
@@ -115,13 +112,13 @@ body:has(a:hover, button:hover) .cursor-ring,
 }
 
 .intro-logo {
-  max-width: 420px;
-  width: 72vw;
-  padding: 36px;
-  border: 1px solid var(--chrome);
-  border-radius: 4px;
-  background: rgba(0,0,0,0.28);
-  box-shadow: 0 0 80px rgba(215, 38, 61, 0.18), inset 0 0 30px rgba(255,255,255,0.03);
+  max-width: 520px;
+  width: min(78vw, 520px);
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 2px;
+  background: rgba(0,0,0,0.18);
+  box-shadow: 0 0 90px rgba(215, 38, 61, 0.16), inset 0 0 24px rgba(255,255,255,0.025);
 }
 
 .intro-title {
@@ -156,20 +153,20 @@ body:has(a:hover, button:hover) .cursor-ring,
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Navigation ---------- */
 .nav {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  padding: 18px 5vw;
+  min-height: 92px;
+  padding: 14px 5vw;
   z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(21, 18, 16, 0.72);
-  backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom: 1px solid var(--border);
+  background: rgba(14, 12, 11, 0.72);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
   opacity: 0;
   transform: translateY(-20px);
   animation: navIn 0.8s var(--ease-out) 2.2s forwards;
@@ -179,13 +176,24 @@ body:has(a:hover, button:hover) .cursor-ring,
   to { opacity: 1; transform: translateY(0); }
 }
 
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  max-width: min(34vw, 360px);
+}
+
 .nav-logo img {
-  height: 44px;
+  display: block;
   width: auto;
-  background: #000;
-  padding: 8px;
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 6px;
+  height: 64px;
+  max-width: 100%;
+  object-fit: contain;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  filter: drop-shadow(0 5px 14px rgba(0,0,0,.38));
 }
 
 .nav-menu {
@@ -235,7 +243,6 @@ body:has(a:hover, button:hover) .cursor-ring,
   transition: transform 0.3s, opacity 0.3s;
 }
 
-/* ---------- Hero ---------- */
 .hero {
   position: relative;
   height: 100svh;
@@ -414,7 +421,6 @@ body:has(a:hover, button:hover) .cursor-ring,
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-/* ---------- Sections ---------- */
 section {
   position: relative;
   z-index: 4;
@@ -444,7 +450,6 @@ section {
   max-width: 520px;
 }
 
-/* ---------- Manifesto ---------- */
 .manifesto {
   padding: 140px 0;
 }
@@ -480,7 +485,6 @@ section {
   max-width: 720px;
 }
 
-/* ---------- Showroom ---------- */
 .showroom {
   padding: 120px 0 140px;
   background: var(--bg-2);
@@ -553,7 +557,6 @@ section {
   font-size: 0.9rem;
 }
 
-/* ---------- Servizi ---------- */
 .servizi {
   padding: 140px 0;
 }
@@ -597,7 +600,6 @@ section {
   font-size: 0.95rem;
 }
 
-/* ---------- Contatti ---------- */
 .contatti {
   position: relative;
   padding: 140px 0;
@@ -677,7 +679,6 @@ section {
   box-shadow: 0 0 40px var(--accent-glow);
 }
 
-/* ---------- Footer ---------- */
 .footer {
   text-align: center;
   padding: 40px 5vw;
@@ -689,7 +690,6 @@ section {
   z-index: 4;
 }
 
-/* ---------- Reveal animations ---------- */
 [data-reveal] {
   opacity: 0;
   transform: translateY(32px);
@@ -701,10 +701,22 @@ section {
   transform: translateY(0);
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   body { cursor: auto; }
   .cursor-dot, .cursor-ring { display: none; }
+
+  .nav {
+    min-height: 78px;
+    padding: 10px 5vw;
+  }
+
+  .nav-logo {
+    max-width: 62vw;
+  }
+
+  .nav-logo img {
+    height: 52px;
+  }
 
   .nav-toggle {
     display: flex;
