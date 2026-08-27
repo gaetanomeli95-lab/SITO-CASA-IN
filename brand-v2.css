@@ -159,14 +159,10 @@
   transform: translate(2px, -2px);
 }
 
-/* We no longer need the old pill rail. */
 .hero-categories { display: none !important; }
-
-/* Make room for the index without crushing the editorial content. */
 .hero-content { padding-bottom: 160px; }
 .hero-scroll { bottom: 104px; }
 
-/* Footer: make the real mark unmistakable. */
 .footer-brand img {
   width: min(620px, 58vw);
   mix-blend-mode: screen;
@@ -237,29 +233,26 @@
   .hero-index-name { font-size: 1rem; }
 }
 
-/* --- ASSET DELIVERY FIX ---
-   The preview proxy can be unreliable with relative PNG paths containing spaces.
-   Force image backgrounds through the repository's raw asset endpoints. */
+/* --- VERCEL-SAFE LOCAL ASSETS --- */
 .hero-image:nth-child(1) {
-  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%201.png") !important;
+  background-image: url("hero-1.png") !important;
 }
 .hero-image:nth-child(2) {
-  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%202.png") !important;
+  background-image: url("hero-2.png") !important;
 }
 .showroom-card:nth-child(1) .showroom-img {
-  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%201.png") !important;
+  background-image: url("hero-1.png") !important;
 }
 .showroom-card:nth-child(2) .showroom-img {
-  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%202.png") !important;
+  background-image: url("hero-2.png") !important;
 }
 .showroom-card:nth-child(3) .showroom-img {
-  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/brand%202.png") !important;
+  background-image: url("brand-2.png") !important;
 }
 .contatti-bg {
-  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%202.png") !important;
+  background-image: url("hero-2.png") !important;
 }
 
-/* Guarantee the visual layers themselves cannot collapse or be hidden by later overrides. */
 .hero-media,
 .hero-image,
 .showroom-img,
@@ -270,3 +263,17 @@
 .hero-image.active { opacity: 1 !important; }
 .showroom-img,
 .contatti-bg { opacity: 1 !important; }
+
+/* Replace legacy logo src rendering with the safe local alias at CSS level too. */
+.nav-brand,
+.intro-inner,
+.footer-brand {
+  position: relative;
+}
+
+.nav-brand-logo,
+.intro-logo,
+.hero-logo-architecture,
+.footer-brand img {
+  content: url("logo-casain.png");
+}
