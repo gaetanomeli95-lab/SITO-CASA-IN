@@ -128,7 +128,8 @@ if (dot && ring && !reduceMotion && window.matchMedia('(pointer:fine)').matches)
 const intro = document.getElementById('intro');
 window.addEventListener('load', () => {
   const seen = sessionStorage.getItem('casain-intro-seen');
-  const delay = seen ? 500 : 1650;
+  const isMobile = window.matchMedia('(max-width: 700px)').matches;
+  const delay = seen ? 400 : (isMobile ? 1050 : 1650);
   window.setTimeout(() => {
     intro?.classList.add('done');
     sessionStorage.setItem('casain-intro-seen', '1');
