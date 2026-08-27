@@ -4,37 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Casa IN Arredamenti | Progettiamo spazi, realizziamo emozioni</title>
-  <meta name="description" content="Casa IN Arredamenti a Carini. Cucine, soggiorni e arredamenti moderni su misura." />
+  <meta name="description" content="Casa IN Arredamenti a Carini. Cucine, living, camere e progettazione d'interni." />
+  <meta name="theme-color" content="#151210" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <div class="cursor-dot" id="cursor-dot"></div>
   <div class="cursor-ring" id="cursor-ring"></div>
-
   <canvas id="dimension-canvas" aria-hidden="true"></canvas>
-
   <div class="grain" aria-hidden="true"></div>
 
   <div class="intro" id="intro">
+    <div class="intro-monogram" aria-hidden="true">IN</div>
     <div class="intro-inner">
-      <img src="brand.png" alt="Casa IN Arredamenti" class="intro-logo" />
-      <h2 class="intro-title">Casa IN Arredamenti</h2>
+      <img src="logo + scritte.png" alt="Casa IN Arredamenti" class="intro-logo" />
       <div class="intro-line"></div>
       <p class="intro-tagline">Progettiamo spazi, realizziamo emozioni</p>
     </div>
   </div>
 
   <nav class="nav" id="nav">
-    <a href="#hero" class="nav-logo" aria-label="Casa IN Arredamenti - Home">
-      <img src="logo + scritte.png" alt="Casa IN Arredamenti" />
+    <a href="#hero" class="nav-brand" aria-label="Casa IN Arredamenti - Home">
+      <span class="nav-brand-line" aria-hidden="true"></span>
+      <img src="logo + scritte.png" alt="Casa IN Arredamenti" class="nav-brand-logo" />
+      <span class="nav-brand-meta">Interior<br />Carini</span>
     </a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Apri menu">
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Apri menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
+
     <ul class="nav-menu" id="nav-menu">
       <li><a href="#hero" data-hover>Home</a></li>
       <li><a href="#manifesto" data-hover>Filosofia</a></li>
@@ -51,19 +54,48 @@
         <div class="hero-image" style="background-image: url('hero 2.png')"></div>
       </div>
       <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <p class="hero-eyebrow">Negozio di mobili a Carini</p>
-        <h1 class="hero-title">
-          <span class="line">Casa</span>
-          <span class="line accent">IN</span>
-          <span class="line">Arredamenti</span>
-        </h1>
-        <p class="hero-sub">Dove ogni ambiente diventa un’esperienza.</p>
-        <a href="#contatti" class="hero-cta">
-          <span>Entra nel nostro mondo</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+
+      <div class="hero-brand-architecture" aria-hidden="true">
+        <div class="hero-monogram">IN</div>
+        <div class="hero-orbit hero-orbit-a"></div>
+        <div class="hero-orbit hero-orbit-b"></div>
+        <div class="hero-brand-axis"></div>
       </div>
+
+      <div class="hero-side-label" aria-hidden="true">
+        <span>CASA IN</span>
+        <span class="hero-side-line"></span>
+        <span>ARREDAMENTI · CARINI</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Casa IN Arredamenti · Carini</p>
+        <h1 class="hero-title">
+          <span class="line">La casa che</span>
+          <span class="line">immagini.</span>
+          <span class="line accent">Prende forma.</span>
+        </h1>
+        <p class="hero-sub">
+          Cucine, living, camere e interni progettati come un unico racconto: il tuo.
+        </p>
+        <div class="hero-actions">
+          <a href="#showroom" class="hero-cta hero-cta-primary">
+            <span>Esplora Casa IN</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contatti" class="hero-cta hero-cta-ghost">
+            <span>Parliamo del tuo progetto</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-ticker" aria-hidden="true">
+        <div class="hero-ticker-track">
+          <span>CUCINE</span><i></i><span>LIVING</span><i></i><span>CAMERE</span><i></i><span>PROGETTAZIONE</span><i></i><span>CASA IN</span><i></i>
+          <span>CUCINE</span><i></i><span>LIVING</span><i></i><span>CAMERE</span><i></i><span>PROGETTAZIONE</span><i></i><span>CASA IN</span><i></i>
+        </div>
+      </div>
+
       <div class="hero-scroll" aria-hidden="true">
         <span>Scorri</span>
         <div class="hero-scroll-line"></div>
@@ -71,42 +103,71 @@
     </section>
 
     <section class="manifesto" id="manifesto">
-      <div class="container">
-        <div class="manifesto-badge" data-reveal>PROGETTIAMO SPAZI</div>
-        <h2 class="manifesto-title" data-reveal>
-          Realizziamo <em>emozioni</em> che si abitano ogni giorno.
-        </h2>
+      <div class="manifesto-ghost" aria-hidden="true">IN</div>
+      <div class="container manifesto-layout">
+        <div class="manifesto-kicker" data-reveal>
+          <span class="manifesto-index">01</span>
+          <span>FILOSOFIA CASA IN</span>
+        </div>
+        <div>
+          <div class="manifesto-badge" data-reveal>PROGETTIAMO SPAZI</div>
+          <h2 class="manifesto-title" data-reveal>
+            Realizziamo <em>emozioni</em><br />che si abitano ogni giorno.
+          </h2>
+        </div>
         <p class="manifesto-text" data-reveal>
           Per noi arredare non è riempire uno spazio. È dare forma a un modo di vivere, alla luce che entra, alla conversazione attorno a un tavolo, al silenzio di un cassetto perfettamente studiato. Ogni progetto Casa IN è un passaggio verso un’altra dimensione del quotidiano.
         </p>
       </div>
     </section>
 
+    <section class="brand-stage" aria-label="Casa IN Arredamenti">
+      <div class="brand-stage-grid">
+        <div class="brand-stage-mark" data-reveal>
+          <img src="brand.png" alt="Casa IN Arredamenti" />
+        </div>
+        <div class="brand-stage-copy" data-reveal>
+          <span class="brand-stage-overline">IL SEGNO CASA IN</span>
+          <h2>Non un logo sopra il progetto.<br /><em>Una firma dentro il progetto.</em></h2>
+          <p>Materia, luce, rosso, metallo e proporzioni diventano un linguaggio riconoscibile. Casa IN entra nello spazio prima ancora che compaia il nome.</p>
+        </div>
+      </div>
+      <div class="brand-stage-word" aria-hidden="true">CASA IN</div>
+    </section>
+
     <section class="showroom" id="showroom">
       <div class="showroom-header">
-        <h2 class="section-title" data-reveal>Lo Showroom</h2>
-        <p class="section-sub" data-reveal>Materiali, finiture e ambienti vissuti da toccare con gli occhi.</p>
+        <div class="showroom-kicker" data-reveal><span>02</span> SHOWROOM</div>
+        <h2 class="section-title" data-reveal>Lo spazio diventa <em>esperienza.</em></h2>
+        <p class="section-sub" data-reveal>Materiali, finiture e ambienti da vivere con gli occhi prima ancora di sceglierli.</p>
       </div>
+
       <div class="showroom-grid">
         <div class="showroom-card large" data-reveal>
           <div class="showroom-img" style="background-image: url('hero 1.png')"></div>
+          <div class="showroom-number">01</div>
           <div class="showroom-meta">
+            <span>CUCINE</span>
             <h3>Cucina contemporanea</h3>
             <p>Linee pure, luce calda, dettagli in rosso.</p>
           </div>
         </div>
         <div class="showroom-card" data-reveal>
           <div class="showroom-img" style="background-image: url('hero 2.png')"></div>
+          <div class="showroom-number">02</div>
           <div class="showroom-meta">
+            <span>SPAZIO</span>
             <h3>Luce naturale</h3>
-            <p>Spazi aperti verso il verde.</p>
+            <p>Volumi aperti, equilibrio e profondità.</p>
           </div>
         </div>
-        <div class="showroom-card" data-reveal>
+        <div class="showroom-card brand-card" data-reveal>
           <div class="showroom-img" style="background-image: url('brand 2.png')"></div>
+          <div class="showroom-number">IN</div>
           <div class="showroom-meta">
-            <h3>Brand identity</h3>
-            <p>La firma del nostro stile.</p>
+            <span>IDENTITÀ</span>
+            <h3>La firma Casa IN</h3>
+            <p>Un segno che ritorna in ogni dettaglio.</p>
           </div>
         </div>
       </div>
@@ -114,60 +175,90 @@
 
     <section class="servizi" id="servizi">
       <div class="container">
-        <h2 class="section-title" data-reveal>Servizi</h2>
+        <div class="servizi-head" data-reveal>
+          <div class="servizi-kicker"><span>03</span> IL METODO</div>
+          <h2 class="section-title">Dal primo segno<br /><em>alla casa reale.</em></h2>
+        </div>
+
         <div class="servizi-list">
-          <div class="servizio" data-reveal>
+          <article class="servizio" data-reveal>
             <span class="num">01</span>
-            <h3>Progettazione su misura</h3>
-            <p>Ogni ambiente nasce dalle esigenze concrete di chi lo vive.</p>
-          </div>
-          <div class="servizio" data-reveal>
+            <div class="servizio-copy">
+              <h3>Progettazione su misura</h3>
+              <p>Ogni ambiente nasce dalle esigenze concrete di chi lo vive.</p>
+            </div>
+            <span class="servizio-arrow">↗</span>
+          </article>
+          <article class="servizio" data-reveal>
             <span class="num">02</span>
-            <h3>Arredamento completo</h3>
-            <p>Cucine, soggiorni, camere e complementi coordinati.</p>
-          </div>
-          <div class="servizio" data-reveal>
+            <div class="servizio-copy">
+              <h3>Arredamento completo</h3>
+              <p>Cucine, soggiorni, camere e complementi coordinati.</p>
+            </div>
+            <span class="servizio-arrow">↗</span>
+          </article>
+          <article class="servizio" data-reveal>
             <span class="num">03</span>
-            <h3>Scelta dei materiali</h3>
-            <p>Consulenza su finiture, colori e texture per un risultato unico.</p>
-          </div>
-          <div class="servizio" data-reveal>
+            <div class="servizio-copy">
+              <h3>Scelta dei materiali</h3>
+              <p>Finiture, colori e texture diventano parte dello stesso racconto.</p>
+            </div>
+            <span class="servizio-arrow">↗</span>
+          </article>
+          <article class="servizio" data-reveal>
             <span class="num">04</span>
-            <h3>Posa e assistenza</h3>
-            <p>Dalla consegna al montaggio, fino al supporto post-vendita.</p>
-          </div>
+            <div class="servizio-copy">
+              <h3>Posa e assistenza</h3>
+              <p>Dalla consegna al montaggio, fino al supporto post-vendita.</p>
+            </div>
+            <span class="servizio-arrow">↗</span>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="contatti" id="contatti">
-      <div class="contatti-bg" style="background-image: url('hero 1.png')"></div>
+      <div class="contatti-bg" style="background-image: url('hero 2.png')"></div>
       <div class="contatti-overlay"></div>
+      <div class="contatti-monogram" aria-hidden="true">IN</div>
       <div class="container contatti-content">
-        <h2 class="section-title light" data-reveal>Vieni a trovarci</h2>
+        <div class="contatti-kicker" data-reveal><span>04</span> INIZIA DA QUI</div>
+        <h2 class="section-title light" data-reveal>La prossima Casa IN<br /><em>potrebbe essere la tua.</em></h2>
+        <p class="contatti-lead" data-reveal>Vieni a trovarci a Carini e raccontaci lo spazio che hai in mente.</p>
         <div class="contatti-grid" data-reveal>
           <div class="contatto">
-            <span class="label">Indirizzo</span>
-            <p>SS 113 Settentrionale Sicula,<br>Km 281,9<br>90044 Carini (PA)</p>
+            <span class="label">Showroom</span>
+            <p>SS 113 Settentrionale Sicula,<br>Km 281,9 · 90044 Carini (PA)</p>
           </div>
           <div class="contatto">
             <span class="label">Telefono</span>
             <p><a href="tel:3936852656">393 685 2656</a></p>
           </div>
           <div class="contatto">
-            <span class="label">Nome</span>
-            <p>Casa IN Arredamenti</p>
+            <span class="label">Casa IN</span>
+            <p>Arredamenti · Progettazione · Interni</p>
           </div>
         </div>
         <a href="tel:3936852656" class="contatti-cta" data-reveal>
-          <span>Chiamaci ora</span>
+          <span>Parliamo del tuo progetto</span>
+          <span>↗</span>
         </a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Casa IN Arredamenti. Tutti i diritti riservati.</p>
+    <div class="footer-monogram" aria-hidden="true">IN</div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo + scritte.png" alt="Casa IN Arredamenti" />
+        <p>Progettiamo spazi, realizziamo emozioni.</p>
+      </div>
+      <div class="footer-meta">
+        <span>CARINI · PALERMO · SICILIA</span>
+        <span>© 2026 CASA IN ARREDAMENTI</span>
+      </div>
+    </div>
   </footer>
 
   <script src="main.js"></script>
