@@ -236,3 +236,37 @@
   .hero-index-item:nth-child(5) { grid-column: 1 / -1; }
   .hero-index-name { font-size: 1rem; }
 }
+
+/* --- ASSET DELIVERY FIX ---
+   The preview proxy can be unreliable with relative PNG paths containing spaces.
+   Force image backgrounds through the repository's raw asset endpoints. */
+.hero-image:nth-child(1) {
+  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%201.png") !important;
+}
+.hero-image:nth-child(2) {
+  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%202.png") !important;
+}
+.showroom-card:nth-child(1) .showroom-img {
+  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%201.png") !important;
+}
+.showroom-card:nth-child(2) .showroom-img {
+  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%202.png") !important;
+}
+.showroom-card:nth-child(3) .showroom-img {
+  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/brand%202.png") !important;
+}
+.contatti-bg {
+  background-image: url("https://raw.githubusercontent.com/gaetanomeli95-lab/SITO-CASA-IN/main/hero%202.png") !important;
+}
+
+/* Guarantee the visual layers themselves cannot collapse or be hidden by later overrides. */
+.hero-media,
+.hero-image,
+.showroom-img,
+.contatti-bg {
+  display: block !important;
+  visibility: visible !important;
+}
+.hero-image.active { opacity: 1 !important; }
+.showroom-img,
+.contatti-bg { opacity: 1 !important; }
