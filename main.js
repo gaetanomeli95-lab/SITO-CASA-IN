@@ -196,6 +196,33 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   reveals.forEach((el) => el.classList.add('visible'));
 }
 
+// ---------- Hero categories fisheye ----------
+const categoryBar = document.querySelector('.hero-categories');
+if (categoryBar && !reduceMotion && window.matchMedia('(pointer:fine)').matches) {
+  const items = [...categoryBar.querySelectorAll('.hero-cat')];
+  categoryBar.addEventListener('mousemove', (e) => {
+    items.forEach((item) => {
+      const rect = item.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const dist = e.clientX - cx;
+      const abs = Math.abs(dist);
+      const threshold = 150;
+      const f = Math.max(0, 1 - abs / threshold);
+      const scale = 1 + f * 0.55;
+      const lift = -f * 18;
+      const gap = f * 12;
+      item.style.transform = `scale(${scale}) translateY(${lift}px)`;
+      item.style.marginInline = `${gap / 2}px`;
+    });
+  });
+  categoryBar.addEventListener('mouseleave', () => {
+    items.forEach((item) => {
+      item.style.transform = '';
+      item.style.marginInline = '';
+    });
+  });
+}
+
 // ---------- Magnetic hover ----------
 const magneticEls = document.querySelectorAll('[data-magnetic]');
 if (!reduceMotion && window.matchMedia('(pointer:fine)').matches) {
